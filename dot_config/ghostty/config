@@ -1,2 +1,11 @@
 font-family="FiraCode Nerd Font"
 background-opacity= 0.85
+
+# Escape hatch for a terminal left in a strange input mode by a dropped SSH
+# session. Ghostty handles this itself, so it works even when keystrokes are
+# being encoded as escape sequences.
+keybind = ctrl+shift+r=reset
+
+# Install Ghostty's terminfo on remote hosts and keep TERM=xterm-ghostty,
+# falling back to xterm-256color when that fails.
+shell-integration-features = ssh-env,ssh-terminfo

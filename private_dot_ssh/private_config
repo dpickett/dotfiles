@@ -1,0 +1,7 @@
+# Keep no host-specific entries here: this repository is public.
+
+Host *
+    # Notice a dead link and exit instead of hanging forever, so the shell
+    # (and .zsh/ssh.zsh) gets a chance to put the terminal back in order.
+    ServerAliveInterval 15
+    ServerAliveCountMax 3
