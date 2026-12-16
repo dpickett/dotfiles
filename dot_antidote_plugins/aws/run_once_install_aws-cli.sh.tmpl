@@ -4,19 +4,47 @@ echo "installing aws cli"
 cd ~
 
 {{- if and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "nixos") }}
-# NixOS: the upstream installer ships binaries built for FHS distros
+# NixOS: the upstream installers ship binaries built for FHS distros. Both of
+# these are in the launcher-os flake, so this is a no-op on a machine it built;
+# install_packages skips whatever is already on PATH.
 source "{{ .chezmoi.sourceDir }}/dot_local/lib/chezmoi/utils.sh"
-install_packages awscli2
+install_packages awscli2 session-manager-plugin
 {{- else if eq .chezmoi.os "linux" }}
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 unzip awscliv2.zip
 sudo ./aws/install
 rm ./awscliv2.zip
 rm -rf aws
+
+# `aws ssm start-session` shells out to session-manager-plugin, which the CLI
+# does not bundle. AWS publishes only .deb and .rpm for Linux -- there is no
+# distro-agnostic archive like the CLI's.
+if command -v dpkg >/dev/null 2>&1; then
+  curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o "session-manager-plugin.deb"
+  sudo dpkg -i session-manager-plugin.deb
+  rm ./session-manager-plugin.deb
+elif command -v rpm >/dev/null 2>&1; then
+  curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/linux_64bit/session-manager-plugin.rpm" -o "session-manager-plugin.rpm"
+  sudo rpm -Uvh --force session-manager-plugin.rpm
+  rm ./session-manager-plugin.rpm
+else
+  echo "no dpkg or rpm here; install session-manager-plugin by hand (Arch: aws-session-manager-plugin in the AUR)" >&2
+fi
 {{- else -}}
 curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o "AWSCLIV2.pkg"
 sudo installer -pkg AWSCLIV2.pkg -target /
 rm AWSCLIV2.pkg
+
+# `aws ssm start-session` shells out to session-manager-plugin, which the CLI
+# does not bundle. Separate signed installers per arch.
+if [ "$(uname -m)" = "arm64" ]; then
+  smp_dir=mac_arm64
+else
+  smp_dir=mac
+fi
+curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/${smp_dir}/session-manager-plugin.pkg" -o "session-manager-plugin.pkg"
+sudo installer -pkg session-manager-plugin.pkg -target /
+rm session-manager-plugin.pkg
 {{- end }}
 
 mkdir -p $HOME/.aws

@@ -10,6 +10,7 @@ _nix_pkg_info() {
         github-cli) echo "gh gh" ;;
         neovim) echo "neovim nvim" ;;
         awscli2) echo "awscli2 aws" ;;
+        session-manager-plugin) echo "ssm-session-manager-plugin session-manager-plugin" ;;
         *) echo "$1 $1" ;;
     esac
 }

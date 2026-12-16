@@ -10,3 +10,7 @@
 
 # Superseded by .claude/statusline.sh (managed as dot_claude/executable_statusline.sh).
 .claude/statusline-command.sh
+
+# keyd moved to the launcher-os flake (services.keyd), which owns both the
+# package and /etc/keyd. Nothing reads ~/.config/keyd any more.
+.config/keyd
