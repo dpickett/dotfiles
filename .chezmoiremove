@@ -14,3 +14,6 @@
 # keyd moved to the launcher-os flake (services.keyd), which owns both the
 # package and /etc/keyd. Nothing reads ~/.config/keyd any more.
 .config/keyd
+
+# hyprlock, replaced by DMS for locking.
+.config/hypr/hyprlock.conf
