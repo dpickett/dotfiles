@@ -7,4 +7,5 @@
 
 # Repository docs and agent guidance describe the source, not $HOME.
 AGENTS.md
+CHANGELOG.md
 docs/

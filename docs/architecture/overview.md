@@ -56,4 +56,4 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 - **Applying never overwrites what an app wrote to a shared file,** except the keys this repository owns. Enforced by the `modify_` templates.
 - **Optional installers exit 0.** The herdr plugin script warns and returns instead of failing the apply.
 - **The plugin lockfile matches the plugin spec.** It is regenerated after every plugin change; nothing checks it.
-- **Repository docs stay out of `$HOME`.** `.chezmoiignore` lists `AGENTS.md` and `docs/`.
+- **Repository docs stay out of `$HOME`.** `.chezmoiignore` lists `AGENTS.md`, `CHANGELOG.md` and `docs/`.
