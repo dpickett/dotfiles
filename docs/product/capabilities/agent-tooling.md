@@ -39,3 +39,19 @@ The system SHALL configure the pi agent with a local llama-server provider and d
 - **Given** a skill in `~/.claude/skills`
 - **When** pi starts
 - **Then** the skill is available in pi
+
+### Requirement: Plannotator in remote mode
+
+The system SHALL set `PLANNOTATOR_REMOTE=1` in every interactive zsh, so Plannotator sessions started from it, or from programs it starts, serve on the fixed port 19432 without opening a local browser. A `PLANNOTATOR_REMOTE` value already in the environment SHALL be kept.
+
+#### Scenario: Default
+
+- **Given** a new interactive zsh with no `PLANNOTATOR_REMOTE` in its environment
+- **When** `plannotator annotate` is run in it
+- **Then** the session serves on port 19432 and prints its address instead of opening a browser
+
+#### Scenario: Overridden for one shell
+
+- **Given** zsh started as `PLANNOTATOR_REMOTE=0 zsh`
+- **When** the shell has loaded
+- **Then** `PLANNOTATOR_REMOTE` is still `0`

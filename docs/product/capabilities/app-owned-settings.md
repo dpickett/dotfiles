@@ -28,7 +28,7 @@ The system SHALL set `statusLine` in `~/.claude/settings.json` to run `~/.claude
 
 ### Requirement: Machine-local state left alone
 
-The system SHALL never create, change or remove `~/.config/herdr/workspaces` or `~/.config/DankMaterialShell/plugin_settings.json`. It SHALL not apply `AGENTS.md` or `docs/` from the repository into `$HOME`.
+The system SHALL never create, change or remove `~/.config/herdr/workspaces` or `~/.config/DankMaterialShell/plugin_settings.json`. It SHALL not apply `AGENTS.md`, `CHANGELOG.md` or `docs/` from the repository into `$HOME`.
 
 #### Scenario: Private manifests
 
