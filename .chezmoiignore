@@ -4,3 +4,7 @@
 
 # Machine-local plugin state; never manage.
 .config/DankMaterialShell/plugin_settings.json
+
+# Repository docs and agent guidance describe the source, not $HOME.
+AGENTS.md
+docs/

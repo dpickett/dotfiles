@@ -1,0 +1,41 @@
+# Agent tooling
+
+Configures the Claude Code status line, document and terminal annotation in herdr, and the pi agent.
+
+## Requirements
+
+### Requirement: Claude Code status line
+
+The system SHALL render Claude Code's status line as the repository name from the `origin` remote, the branch, the model and a context gauge, separated by `|`, in Catppuccin Macchiato colours. The branch SHALL carry `*` when there are uncommitted changes and `?` when there are untracked files. The gauge SHALL show ten cells and the percentage of context used, green below 50%, yellow from 50% and red from 80%. A part with no value SHALL be left out.
+
+#### Scenario: Busy session
+
+- **Given** a session in a repository with uncommitted changes and 85% of context used
+- **When** the status line renders
+- **Then** it shows the repository, the branch with `*`, the model, and a red gauge with eight filled cells and `85%`
+
+#### Scenario: Outside a repository
+
+- **Given** Claude Code running in a directory that is not a git repository
+- **When** the status line renders
+- **Then** it shows only the model and the gauge
+
+### Requirement: Annotation keys in herdr
+
+The system SHALL bind herdr-annotate's actions under the herdr prefix: `a` to annotate text, `shift+a` to copy annotations as context, `m` to manage annotations, `o` to review the documents in the current folder, and `shift+o` to review the agent's last reply.
+
+#### Scenario: Review a reply
+
+- **Given** herdr-annotate is installed and an agent has replied in the focused pane
+- **When** the user presses `prefix+shift+o`
+- **Then** the reply opens for review in Plannotator
+
+### Requirement: pi agent settings
+
+The system SHALL configure the pi agent with a local llama-server provider and default model, medium thinking, the Claude skills directory `~/.claude/skills`, and its packages, among them the Plannotator extension.
+
+#### Scenario: Shared skills
+
+- **Given** a skill in `~/.claude/skills`
+- **When** pi starts
+- **Then** the skill is available in pi
