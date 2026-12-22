@@ -9,10 +9,8 @@
     },
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:@ogulcancelik/pi-ghostty-theme-sync",
-    "npm:@llblab/pi-telegram",
     "https://github.com/kepano/obsidian-skills",
     "npm:pi-powerline-footer",
-    "npm:@gotgenes/pi-permission-system",
     "npm:pi-hashline-edit-pro"
   ],
   "skills": [
