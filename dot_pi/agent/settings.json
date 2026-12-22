@@ -16,7 +16,7 @@
   "skills": [
     "~/.claude/skills"
   ],
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "low",
   "theme": "ghostty-sync-762fe13d",
   "powerline": "nerd",
   "extensionChangelogVersions": {

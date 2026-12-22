@@ -32,7 +32,7 @@ The system SHALL bind herdr-annotate's actions under the herdr prefix: `a` to an
 
 ### Requirement: pi agent settings
 
-The system SHALL configure the pi agent with a local llama-server provider and default model, medium thinking, the Claude skills directory `~/.claude/skills`, and its packages, among them the Plannotator extension.
+The system SHALL configure the pi agent with a local llama-server provider and default model, low thinking, the Claude skills directory `~/.claude/skills`, and its packages, among them the Plannotator extension.
 
 #### Scenario: Shared skills
 
