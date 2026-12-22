@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "0.84.1",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "llama-server",
-  "defaultModel": "qwen/qwen3.6-35b-a3b",
+  "defaultModel": "qwen/qwen4-35b-a3b",
   "packages": [
     {
       "source": "npm:@plannotator/pi-extension",
@@ -20,5 +20,10 @@
   ],
   "defaultThinkingLevel": "medium",
   "theme": "ghostty-sync-762fe13d",
-  "powerline": "nerd"
+  "powerline": "nerd",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@llblab/pi-telegram\",\"scope\":\"user\"}": "0.71.0",
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "54.1.0"
+  }
 }
