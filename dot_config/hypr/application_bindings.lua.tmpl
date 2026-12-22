@@ -64,6 +64,30 @@ local function leader(key, dispatcher, description)
     end, { description = description })
 end
 
+-- Left-docked layout (leader + backslash): narrows the active workspace to a
+-- column flush against its left edge so a lone browser stops spanning the whole
+-- ultrawide; pressing again restores it. A Hyprland reload drops the rules.
+local left_dock_rules = {}
+
+local function toggle_left_dock()
+    local ws = hl.get_active_workspace()
+    local mon = hl.get_active_monitor()
+    if not ws or not mon then return end
+    local rule = left_dock_rules[ws.name]
+    if rule then
+        rule:set_enabled(not rule:is_enabled())
+        return
+    end
+    -- Narrow to a ~2550px column, but never past the screen edge: on monitors
+    -- narrower than the target the right gap clamps to 0, so windows stay
+    -- on-screen instead of being pushed off it.
+    local right = math.max(0, mon.width - 2560)
+    left_dock_rules[ws.name] = hl.workspace_rule({
+        workspace = ws.name,
+        gaps_out = { top = 10, right = right, bottom = 10, left = 10 },
+    })
+end
+
 hl.define_submap("leader", function()
     leader("B", hl.dsp.exec_cmd("launch-os-launch-or-focus.sh vivaldi-stable {{ $vivaldi }}"), "Browser")
     leader("M", hl.dsp.exec_cmd("launch-os-launch-or-focus.sh Spotify {{ $spotify }}"), "Music")
@@ -83,6 +107,11 @@ hl.define_submap("leader", function()
         leader("code:" .. (ws + 9), hl.dsp.focus({ workspace = ws }),
             "Switch to workspace " .. ws)
     end
+
+    hl.bind("backslash", function()
+        toggle_left_dock()
+        hl.dispatch(hl.dsp.submap("reset"))
+    end, { description = "Toggle left-docked layout" })
 
     hl.bind("catchall", hl.dsp.submap("reset"), { description = "Exit leader" })
 end)
