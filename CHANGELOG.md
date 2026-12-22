@@ -14,3 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - `chezmoi apply` no longer strips hyprmoncfg's include line from the applied Hyprland config; `hyprland.lua.tmpl` regenerates it when hyprmoncfg is installed.
+
+### Removed
+
+- The pi agent no longer loads the pi-telegram and pi-permission-system extensions.

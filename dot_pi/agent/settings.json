@@ -9,10 +9,8 @@
     },
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:@ogulcancelik/pi-ghostty-theme-sync",
-    "npm:@llblab/pi-telegram",
     "https://github.com/kepano/obsidian-skills",
     "npm:pi-powerline-footer",
-    "npm:@gotgenes/pi-permission-system",
     "npm:pi-hashline-edit-pro"
   ],
   "skills": [
@@ -22,8 +20,6 @@
   "theme": "ghostty-sync-762fe13d",
   "powerline": "nerd",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@llblab/pi-telegram\",\"scope\":\"user\"}": "0.71.0",
-    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "54.1.0"
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0"
   }
 }
