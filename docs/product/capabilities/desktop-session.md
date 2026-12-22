@@ -18,7 +18,7 @@ The system SHALL load each launcher-os file, the generated monitor profile, and 
 
 ### Requirement: Leader submap
 
-The system SHALL enter a leader submap when right Alt (`code:191`, from keyd) is pressed. Inside it, each bare key SHALL run one action and leave the submap. B, M, W, P, F, K, O and T SHALL launch-or-focus the browser, music, Signal, Slack, the file explorer, Obsidian, Chromium and herdr. G, C and Z SHALL launch-or-focus the Gmail, Google Calendar and Zoom SSBs. N SHALL show Waydroid, R SHALL reset the monitors, and the digits 1 to 0 SHALL switch to workspaces 1 to 10. Any other key SHALL leave the submap without acting.
+The system SHALL enter a leader submap when right Alt (`code:191`, from keyd) is pressed. Inside it, each bare key SHALL run one action and leave the submap. B, M, W, P, F, K, O and T SHALL launch-or-focus the browser, music, Signal, Slack, the file explorer, Obsidian, Chromium and herdr. G, C and Z SHALL launch-or-focus the Gmail, Google Calendar and Zoom SSBs. N SHALL show Waydroid, R SHALL reset the monitors, backslash SHALL toggle the left-docked layout, and the digits 1 to 0 SHALL switch to workspaces 1 to 10. Any other key SHALL leave the submap without acting.
 
 #### Scenario: Open the calendar
 
@@ -31,6 +31,22 @@ The system SHALL enter a leader submap when right Alt (`code:191`, from keyd) is
 - **Given** the leader submap is active
 - **When** the user presses a key it does not bind
 - **Then** the submap exits and nothing else happens
+
+### Requirement: Left-docked layout toggle
+
+The system SHALL toggle a left-docked layout on the active workspace when leader backslash is pressed. The first press SHALL narrow the workspace to a column about 2550px wide, flush against its left edge with 10px margins; the next press SHALL restore the full width. State SHALL be per workspace: toggling one workspace SHALL NOT affect another, and a Hyprland reload SHALL drop toggled layouts. On a monitor narrower than the column the right gap SHALL clamp to zero so windows stay on screen.
+
+#### Scenario: Narrow the active workspace
+
+- **Given** a tiled window spans the full width of the active ultrawide workspace
+- **When** the user presses leader backslash
+- **Then** the workspace narrows to a column about 2550px wide flush against the left edge with 10px margins, and other workspaces keep their width
+
+#### Scenario: Restore the full width
+
+- **Given** the active workspace is left-docked
+- **When** the user presses leader backslash again
+- **Then** the workspace returns to its full width
 
 ### Requirement: Application chords
 
