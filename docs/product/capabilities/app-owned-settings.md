@@ -18,13 +18,19 @@ The system SHALL set `include.path` in `~/.gitconfig` to `~/.antidote_plugins/gi
 
 ### Requirement: Claude Code settings
 
-The system SHALL set `statusLine` in `~/.claude/settings.json` to run `~/.claude/statusline.sh`, and leave every other key as Claude Code wrote it. When the file does not exist, it SHALL create it holding only `statusLine`.
+The system SHALL set `statusLine` in `~/.claude/settings.json` to run `~/.claude/statusline.sh`, and `attribution` to `false`, and leave every other key as Claude Code wrote it. When the file does not exist, it SHALL create it holding only those two keys.
 
 #### Scenario: Model chosen in Claude Code
 
 - **Given** Claude Code has written a model and enabled plugins into its settings
 - **When** the repository is applied
 - **Then** the model and plugins are unchanged and `statusLine` points at the managed script
+
+#### Scenario: Commit written by the agent
+
+- **Given** the repository is applied on a machine running Claude Code 2.1.281 or newer
+- **When** Claude Code writes a commit message or a pull request description
+- **Then** it carries no `Co-Authored-By` trailer, no session link and no "Generated with" line
 
 ### Requirement: Machine-local state left alone
 

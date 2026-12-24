@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Claude Code attributes nothing to itself on any machine: the commits and pull requests it writes carry no `Co-Authored-By` trailer, session link or "Generated with" line, which is what `AGENTS.md` has asked for all along.
 - Plannotator runs in remote mode by default in every shell.
 - Leader backslash toggles a left-docked layout on the active workspace: a column about 2550px wide flush against its left edge, for a lone browser on the ultrawide. Pressing again restores the full width; state is per workspace and a Hyprland reload clears it.
 
