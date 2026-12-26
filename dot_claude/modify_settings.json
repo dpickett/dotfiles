@@ -4,4 +4,5 @@
 {{-   $settings = fromJson .chezmoi.stdin -}}
 {{- end -}}
 {{- $statusLine := dict "type" "command" "command" `bash "$HOME/.claude/statusline.sh"` -}}
-{{ $settings | setValueAtPath "statusLine" $statusLine | setValueAtPath "attribution" false | toPrettyJson }}
+{{- $attribution := dict "commit" "" "pr" "" "sessionUrl" false -}}
+{{ $settings | setValueAtPath "statusLine" $statusLine | setValueAtPath "attribution" $attribution | toPrettyJson }}
