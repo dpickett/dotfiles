@@ -2,7 +2,7 @@
 
 Changes only the settings it owns in files that applications also write, never manages machine-local state, and removes files it has retired.
 
-See [Partial management of files apps also write](../../decisions/20231122-modify-templates-for-app-owned-files.md).
+See [Partial management of files apps also write](../../decisions/20231122-modify-templates-for-app-owned-files.md) and [Settings forms every machine accepts](../../decisions/20261226-settings-forms-every-machine-accepts.md).
 
 ## Requirements
 
@@ -18,7 +18,7 @@ The system SHALL set `include.path` in `~/.gitconfig` to `~/.antidote_plugins/gi
 
 ### Requirement: Claude Code settings
 
-The system SHALL set `statusLine` in `~/.claude/settings.json` to run `~/.claude/statusline.sh`, and `attribution` to `false`, and leave every other key as Claude Code wrote it. When the file does not exist, it SHALL create it holding only those two keys.
+The system SHALL set `statusLine` in `~/.claude/settings.json` to run `~/.claude/statusline.sh`, and `attribution` to an object holding an empty `commit`, an empty `pr` and `sessionUrl` false, and leave every other key as Claude Code wrote it. When the file does not exist, it SHALL create it holding only those two keys. It SHALL use the object form rather than the shorter `attribution` false, which Claude Code accepts only from version 2.1.281.
 
 #### Scenario: Model chosen in Claude Code
 
@@ -28,9 +28,15 @@ The system SHALL set `statusLine` in `~/.claude/settings.json` to run `~/.claude
 
 #### Scenario: Commit written by the agent
 
-- **Given** the repository is applied on a machine running Claude Code 2.1.281 or newer
+- **Given** the repository is applied on a machine running Claude Code 2.1.183 or newer
 - **When** Claude Code writes a commit message or a pull request description
 - **Then** it carries no `Co-Authored-By` trailer, no session link and no "Generated with" line
+
+#### Scenario: Claude Code too old for the boolean form
+
+- **Given** a machine running a Claude Code older than 2.1.281, which rejects `attribution` as a boolean
+- **When** the repository is applied
+- **Then** the settings file loads without a validation warning and the agent still attributes nothing to itself
 
 ### Requirement: Machine-local state left alone
 
