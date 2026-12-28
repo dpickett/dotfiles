@@ -18,7 +18,7 @@ The system SHALL load each launcher-os file, the generated monitor profile, and 
 
 ### Requirement: Leader submap
 
-The system SHALL enter a leader submap when right Alt (`code:191`, from keyd) is pressed. Inside it, each bare key SHALL run one action and leave the submap. B, M, W, P, F, K, O and T SHALL launch-or-focus the browser, music, Signal, Slack, the file explorer, Obsidian, Chromium and herdr. G, C and Z SHALL launch-or-focus the Gmail, Google Calendar and Zoom SSBs. N SHALL show Waydroid, R SHALL reset the monitors, backslash SHALL toggle the left-docked layout, and the digits 1 to 0 SHALL switch to workspaces 1 to 10. Any other key SHALL leave the submap without acting.
+The system SHALL enter a leader submap when right Alt (`code:191`, from keyd) is pressed. Inside it, each bare key SHALL run one action and leave the submap. B, M, W, P, F, K, O and T SHALL launch-or-focus the browser, music, Signal, Slack, the file explorer, Obsidian, Chromium and herdr. G, C and Z SHALL launch-or-focus the Gmail, Google Calendar and Zoom SSBs, and X the NextNotes PWA. N SHALL show Waydroid, R SHALL reset the monitors, backslash SHALL toggle the left-docked layout, and the digits 1 to 0 SHALL switch to workspaces 1 to 10. Any other key SHALL leave the submap without acting.
 
 #### Scenario: Open the calendar
 

@@ -46,6 +46,7 @@ One `chezmoi init --apply` sets up a machine the way its owner works: the shell,
 - **Leader submap:** a Hyprland submap of bare keys, each running one action and returning to normal bindings.
 - **Launch-or-focus:** focus an app's window if one exists, otherwise start the app.
 - **SSB:** a site-specific browser window, a web app opened with `vivaldi --app=<url>` (Gmail, Google Calendar, Zoom).
+- **PWA:** a web app installed in Vivaldi, opened with `--app-id=<id>` and found by the id in its window class (NextNotes). The id hashes the app's manifest id, so it should match on every machine that installed the app from the same URL. _Avoid:_ SSB, which opens a URL rather than an installed app.
 - **Manifest:** a TOML file describing a project for `herdr-ws`. A **personal manifest** lives in the private manifests repository and says where the project lives. A **checked-in manifest** (`.herdr/workspace.toml` in the project) says what it runs.
 - **Tab:** an eager part of a **manifest**, created when the workspace comes up.
 - **Service:** a lazy part of a **manifest**, started only when asked for. _Avoid:_ server, process.
