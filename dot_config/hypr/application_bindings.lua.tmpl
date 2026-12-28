@@ -31,6 +31,10 @@ hl.bind("SUPER + ALT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/fix-monitors.
     { description = "Fix monitors" })
 
 -- SSB Binds
+-- Vivaldi PWA app ids hash the app's manifest id, so they should match on any
+-- machine that installed it from the same URL into the Default profile.
+local NEXTNOTES = "bfhlajfepcppplfmfgpkihbjkgaiacgi"
+local nextnotes_cmd = 'launch-os-launch-or-focus.sh ' .. NEXTNOTES .. ' "{{ $vivaldi }} --profile-directory=Default --app-id=' .. NEXTNOTES .. '"'
 hl.bind("SUPER + ALT + G",
     hl.dsp.exec_cmd('launch-os-launch-or-focus.sh mail.google.com "{{ $vivaldi }} --app=https://mail.google.com"'),
     { description = "Gmail" })
@@ -40,6 +44,7 @@ hl.bind("SUPER + ALT + 0",
 hl.bind("SUPER + ALT + Z",
     hl.dsp.exec_cmd('launch-os-launch-or-focus.sh zoom.us "{{ $vivaldi }} --app=https://zoom.us/wc"'),
     { description = "Zoom" })
+hl.bind("SUPER + ALT + X", hl.dsp.exec_cmd(nextnotes_cmd), { description = "NextNotes" })
 
 -- Ergonomic remap: home-row focus, and a leader submap on right Alt (keyd
 -- remaps it to F13). Old chords stay bound during the transition.
@@ -102,6 +107,7 @@ hl.define_submap("leader", function()
     leader("G", hl.dsp.exec_cmd('launch-os-launch-or-focus.sh mail.google.com "{{ $vivaldi }} --app=https://mail.google.com"'), "Gmail")
     leader("C", hl.dsp.exec_cmd('launch-os-launch-or-focus.sh calendar.google.com "{{ $vivaldi }} --app=https://calendar.google.com"'), "Google Calendar")
     leader("Z", hl.dsp.exec_cmd('launch-os-launch-or-focus.sh zoom.us "{{ $vivaldi }} --app=https://zoom.us/wc"'), "Zoom")
+    leader("X", hl.dsp.exec_cmd(nextnotes_cmd), "NextNotes")
 
     for ws = 1, 10 do
         leader("code:" .. (ws + 9), hl.dsp.focus({ workspace = ws }),
