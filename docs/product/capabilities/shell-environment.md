@@ -56,6 +56,22 @@ The system SHALL configure SSH to probe every host every 15 seconds and to disco
 - **When** the network goes away
 - **Then** ssh exits within about 45 seconds, and the terminal is restored
 
+### Requirement: Host-specific SSH settings stay local
+
+The system SHALL read SSH settings for particular hosts from `~/.ssh/config.local` when it exists, and those settings SHALL win over the shared ones. chezmoi SHALL NOT manage that file.
+
+#### Scenario: Forwarding ports to one host
+
+- **Given** a `~/.ssh/config.local` that forwards a port for the host `example`
+- **When** the user runs `ssh example`
+- **Then** the port is forwarded, and connections to other hosts forward nothing
+
+#### Scenario: No local file
+
+- **Given** a machine without `~/.ssh/config.local`
+- **When** the user runs `ssh`
+- **Then** it connects with the shared settings and prints no error
+
 ### Requirement: Terminal escape hatch
 
 The system SHALL bind `ctrl+shift+r` in Ghostty to Ghostty's terminal reset, which works even when typed keys no longer reach the shell. Ghostty SHALL install its terminfo on remote hosts it connects to with ssh.

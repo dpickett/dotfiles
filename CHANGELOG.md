@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- SSH settings for particular hosts can go in `~/.ssh/config.local`, which chezmoi does not manage.
 - Leader X and `SUPER + ALT + X` open the NextNotes PWA, or focus it when it is already open.
 - Claude Code attributes nothing to itself on any machine: the commits and pull requests it writes carry no `Co-Authored-By` trailer, session link or "Generated with" line, which is what `AGENTS.md` has asked for all along. The settings template spells this out key by key, so it holds on machines whose Claude Code predates the one-word `attribution` setting instead of silently reverting to the default byline there.
 - Plannotator runs in remote mode by default in every shell.

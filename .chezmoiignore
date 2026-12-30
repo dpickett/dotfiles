@@ -2,6 +2,9 @@
 # chezmoi must never manage or remove them.
 .config/herdr/workspaces
 
+# Host-specific SSH settings; never manage.
+.ssh/config.local
+
 # Machine-local plugin state; never manage.
 .config/DankMaterialShell/plugin_settings.json
 
