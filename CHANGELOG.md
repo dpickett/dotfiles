@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Up to 12 Plannotator reviews can be open at once. Sessions use ports 19432 to 19443 instead of only 19432; forward the whole range on machines that reviews are opened from.
 - pi's default thinking level is `low`. The local Qwen4 model maps `medium` to `high` reasoning effort, which made it over-check its work; raise the level inside pi for harder tasks.
 
 ### Fixed
