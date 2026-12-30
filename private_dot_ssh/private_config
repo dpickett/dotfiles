@@ -1,4 +1,7 @@
-# Keep no host-specific entries here: this repository is public.
+# Keep no host-specific entries here: this repository is public. They go in
+# ~/.ssh/config.local, which chezmoi does not manage. It comes first because ssh
+# uses the first value it finds, and ssh ignores it when it does not exist.
+Include config.local
 
 Host *
     # Notice a dead link and exit instead of hanging forever, so the shell

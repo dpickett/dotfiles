@@ -42,13 +42,19 @@ The system SHALL configure the pi agent with a local llama-server provider and d
 
 ### Requirement: Plannotator in remote mode
 
-The system SHALL set `PLANNOTATOR_REMOTE=1` in every interactive zsh, so Plannotator sessions started from it, or from programs it starts, serve on the fixed port 19432 without opening a local browser. A `PLANNOTATOR_REMOTE` value already in the environment SHALL be kept.
+The system SHALL set `PLANNOTATOR_REMOTE=1` and `PLANNOTATOR_PORT=19432-19443` in every interactive zsh, so Plannotator sessions started from it, or from programs it starts, each serve on the first free port in that range without opening a local browser. A value of either variable already in the environment SHALL be kept.
 
 #### Scenario: Default
 
-- **Given** a new interactive zsh with no `PLANNOTATOR_REMOTE` in its environment
+- **Given** a new interactive zsh with neither variable in its environment, and no session open
 - **When** `plannotator annotate` is run in it
 - **Then** the session serves on port 19432 and prints its address instead of opening a browser
+
+#### Scenario: Several reviews at once
+
+- **Given** a session open on port 19432
+- **When** `plannotator annotate` is run in another new zsh
+- **Then** the second session serves on another port from 19433 to 19443 and prints its address, and the first stays open
 
 #### Scenario: Overridden for one shell
 

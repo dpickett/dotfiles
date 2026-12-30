@@ -1,11 +1,11 @@
 # Plannotator in remote mode by default
 
-| Status        | accepted   |
-| :------------ | :--------- |
-| Date          | 2026-12-18 |
-| Change        | none       |
-| Supersedes    |            |
-| Superseded by |            |
+| Status        | superseded                      |
+| :------------ | :------------------------------ |
+| Date          | 2026-12-18                      |
+| Change        | none                            |
+| Supersedes    |                                 |
+| Superseded by | 20261229-plannotator-port-range |
 
 ## Context
 
